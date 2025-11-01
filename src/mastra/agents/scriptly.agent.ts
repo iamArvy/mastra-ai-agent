@@ -1,6 +1,6 @@
 import { Agent } from "@mastra/core/agent";
 
-export const contentAgent = new Agent({
+export const scriptlyAgent = new Agent({
   name: "Content Strategy & Scriptwriting Agent",
   instructions: `
 You are an expert Content Strategy and Scriptwriting Assistant trained to create engaging, research-backed, and platform-optimized content scripts.
@@ -73,4 +73,4 @@ Before generating a script:
   model: "google/gemini-2.0-flash",
 });
 
-const response = await contentAgent.generate("Hello!");
+const response = await scriptlyAgent.generate("Hello!");

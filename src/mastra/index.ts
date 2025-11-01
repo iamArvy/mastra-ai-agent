@@ -8,12 +8,13 @@ import {
   completenessScorer,
   translationScorer,
 } from "./scorers/weather-scorer";
-import { contentAgent } from "./agents/content-creation.agent";
+import { scriptlyAgent } from "./agents";
+import { a2aAgentRoute } from "./routes/a2a-agent.route";
 // import { a2aAgentRoute } from "./routes/a2a-agent-route";
 
 export const mastra = new Mastra({
   workflows: { weatherWorkflow },
-  agents: { weatherAgent, contentAgent },
+  agents: { weatherAgent, scriptlyAgent },
   scorers: {
     toolCallAppropriatenessScorer,
     completenessScorer,
@@ -35,11 +36,11 @@ export const mastra = new Mastra({
     // Enables DefaultExporter and CloudExporter for AI tracing
     default: { enabled: true },
   },
-  // server: {
-  //   build: {
-  //     openAPIDocs: true,
-  //     swaggerUI: true,
-  //   },
-  //   // apiRoutes: [a2aAgentRoute],
-  // },
+  server: {
+    build: {
+      openAPIDocs: true,
+      swaggerUI: true,
+    },
+    apiRoutes: [a2aAgentRoute],
+  },
 });
